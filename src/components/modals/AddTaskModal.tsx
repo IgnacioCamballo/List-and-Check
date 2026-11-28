@@ -13,7 +13,7 @@ export default function AddTaskModal({ closeModal, listId } : AddTaskModalProps)
   const { isDarkMode, lists, setLists, lenguage } = useTask()
   const [taskContent, setTaskContent] = useState('')
   const [keyboardOffset, setKeyboardOffset] = useState(0)
-  const inputRef = useRef<TextInput>(null)
+  const inputRef = useRef<React.ComponentRef<typeof TextInput>>(null)
 
   const currentList = lists.find(list => list.id === listId)
 
@@ -126,7 +126,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#00000031',
   },
   keyboardContainer: {
-    ...StyleSheet.absoluteFillObject,
+    ...StyleSheet.absoluteFill,
     justifyContent: 'flex-end',
     alignItems: 'center',
     paddingHorizontal: 20

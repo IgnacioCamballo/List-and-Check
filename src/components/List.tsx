@@ -16,7 +16,7 @@ export default function List({list, onPress, isShell}: ListProps) {
   const {isDarkMode} = useTask()
   const textColor = isDarkMode ? theme.colors.textColor.dark : theme.colors.textColor.light
   const lineColor = isDarkMode ? theme.colors.grey : theme.colors.secondTextColor.dark
-  const cardRef = useRef<View>(null)
+  const cardRef = useRef<React.ComponentRef<typeof View>>(null)
 
   const listContWidth = (Dimensions.get("screen").width - 58) / 2
   //el icono se renderiza con el nombre guardado en list.icon, que es una propiedad de AntDesign, por lo que se castea a ese tipo para usarlo como nombre del icono
@@ -116,7 +116,8 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     gap: 8,
-    marginTop: 12
+    marginTop: 12,
+    overflow: "hidden"
   },
   checkCircle: {
     width: 16,

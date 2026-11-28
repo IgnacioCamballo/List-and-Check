@@ -87,6 +87,10 @@
     {"lenguage": "es", "text": "¿Eliminar las tareas completadas?"},
     {"lenguage": "en", "text": "Delete completed tasks?"}
   ],
+  "deleteTaskAlert": [
+    {"lenguage": "es", "text": "¿Seguro que quieres eliminar"},
+    {"lenguage": "en", "text": "Are you sure you want to delete"}
+  ],
   "delete": [
     {"lenguage": "es", "text": "Eliminar"},
     {"lenguage": "en", "text": "Delete"}

@@ -182,7 +182,7 @@ export default function Main() {
           colors={[bgColor, bgColorWithOpacity]}
           start={{ x: 0, y: 0.7 }}
           end={{ x: 0, y: 1 }}
-          style={StyleSheet.absoluteFillObject}
+          style={StyleSheet.absoluteFill}
         />
         <TouchableOpacity
           activeOpacity={0.9}

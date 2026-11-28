@@ -232,6 +232,37 @@ export default function TaskPage() {
     )
   }
 
+  //borra una sola tarea de la lista de hechas
+  const handleDeleteTaskDone = (taskId: number) => {
+    const newListInfo = {
+      ...selectedList,
+      tasksDone: selectedList.tasksDone.filter(task => task.id !== taskId)
+    }
+    const newLists = lists.map(list => list.id === selectedList.id ? newListInfo : list)
+    setLists(newLists)
+  }
+
+  const showDeleteTaskDoneAlert = (taskId: number, content: string) => {
+    Alert.alert(
+      '',
+      `${translateFn("deleteTaskAlert")} "${content}"?`,
+      [
+        {
+          text: translateFn("cancel"),
+          style: 'cancel'
+        },
+        {
+          text: translateFn("delete"),
+          onPress: () => handleDeleteTaskDone(taskId),
+          style: 'destructive'
+        },
+      ],
+      {
+        cancelable: true
+      }
+    )
+  }
+
   const handleGoBack = () => {
     navigation.goBack()
   }
@@ -319,7 +350,14 @@ export default function TaskPage() {
                   <View style={[styles.checkedCircle, { backgroundColor: selectedList.color }]}>
                     <AntDesign name="check" size={14} color={theme.colors.white} />
                   </View>
-                  <Text style={[styles.taskText, { color: textColor }]}>{task.content}</Text>
+                  <Text style={[styles.taskText, styles.taskTextDone, { color: textColor }]}>{task.content}</Text>
+                  <TouchableOpacity
+                    activeOpacity={0.6}
+                    hitSlop={8}
+                    onPress={() => showDeleteTaskDoneAlert(task.id, task.content)}
+                  >
+                    <MaterialIcons name="delete" size={22} color={secondTextColor} />
+                  </TouchableOpacity>
                 </TouchableOpacity>
               </Animated.View>
             ))}
@@ -343,7 +381,7 @@ export default function TaskPage() {
             colors={[bgColor, bgColorWithOpacity]}
             start={{ x: 0, y: 0.8 }}
             end={{ x: 0, y: 1 }}
-            style={StyleSheet.absoluteFillObject}
+            style={StyleSheet.absoluteFill}
             pointerEvents="none"
           />
           <TouchableOpacity
@@ -442,6 +480,10 @@ const styles = StyleSheet.create({
     fontSize: 18,
     lineHeight: 20,
     width: Math.round(Dimensions.get("screen").width - 80)
+  },
+  //menos ancho para dejar espacio al boton de borrar (24 icono + 16 gap)
+  taskTextDone: {
+    width: Math.round(Dimensions.get("screen").width - 120)
   },
   tasksDivider: {
     flexDirection: "row",

@@ -20,12 +20,11 @@ type RouteName = keyof RootStackParamList
 function RouterContent({ routeName }: { routeName: RouteName }) {
   const { isDarkMode, configInfo, addsInitialized } = useTask()
 
-  const statusBarColor = routeName === 'Load' ? '#ffffff' : configInfo.baseColor
   const statusBarTextStyle = routeName === 'Load' ? 'dark-content' : isDarkMode ? 'light-content' : 'dark-content'
 
   return (
     <View style={styles.root}>
-      <StatusBar backgroundColor={statusBarColor} barStyle={statusBarTextStyle} />
+      <StatusBar barStyle={statusBarTextStyle} />
       <View style={styles.container}>
         <Stack.Navigator
           initialRouteName="Load"
